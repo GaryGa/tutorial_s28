@@ -43,10 +43,11 @@ Matrix::Matrix() {
 
 // 构造函数
 // new需要做未正常分配内存的错误处理吗？
+// 答：与malloc不同，new分配失败不会返回空指针，而是抛出std::bad_alloc
 Matrix::Matrix(int rows, int cols) : rows_(rows), cols_(cols) {
     data_ = new double *[rows_];
     for (int i = 0; i < rows_; i++) {
-        *(data_ + i) = new double[cols]();
+        *(data_ + i) = new double[cols_]();
     }
 }
 
